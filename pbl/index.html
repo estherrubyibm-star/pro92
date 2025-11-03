@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights - Exploring Artificial Intelligence</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%236e8efb"/><path d="M0 0L100 100M100 0L0 100" stroke="%23a777e3" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6e8efb;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #5a7dfa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+        }
+
+        /* AI Applications Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-icon {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .app-content {
+            padding: 1.5rem;
+        }
+
+        .app-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        /* AI Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #6e8efb, #a777e3);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0.5rem;
+            color: #6e8efb;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #6e8efb;
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* AI Demo Section */
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .demo-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .demo-output {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            min-height: 100px;
+            margin-top: 1rem;
+            border-left: 4px solid #6e8efb;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #6e8efb;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #6e8efb;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>🤖</span> AI Insights
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#applications">Applications</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#demo">AI Demo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Exploring the Future with Artificial Intelligence</h1>
+            <p>Discover how AI is transforming industries, enhancing human capabilities, and shaping our world.</p>
+            <a href="#applications" class="btn">Explore AI Applications</a>
+        </div>
+    </section>
+
+    <!-- AI Applications Section -->
+    <section id="applications">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Applications</h2>
+                <p>How artificial intelligence is being used across different sectors</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <div class="app-icon">🏥</div>
+                    <div class="app-content">
+                        <h3>Healthcare</h3>
+                        <p>AI assists in disease diagnosis, drug discovery, and personalized treatment plans, improving patient outcomes and reducing medical errors.</p>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🚗</div>
+                    <div class="app-content">
+                        <h3>Autonomous Vehicles</h3>
+                        <p>Self-driving cars use AI to perceive their environment, make decisions, and navigate safely without human intervention.</p>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">💬</div>
+                    <div class="app-content">
+                        <h3>Natural Language Processing</h3>
+                        <p>AI systems understand, interpret, and generate human language, powering chatbots, translation services, and voice assistants.</p>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🛒</div>
+                    <div class="app-content">
+                        <h3>E-commerce</h3>
+                        <p>AI algorithms provide personalized recommendations, optimize pricing, and detect fraud to enhance the shopping experience.</p>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏦</div>
+                    <div class="app-content">
+                        <h3>Finance</h3>
+                        <p>AI powers algorithmic trading, credit scoring, fraud detection, and personalized financial advice in the banking sector.</p>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🎨</div>
+                    <div class="app-content">
+                        <h3>Creative Arts</h3>
+                        <p>AI generates art, music, and literature, expanding creative possibilities and collaborating with human artists.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Timeline Section -->
+    <section id="timeline" style="background-color: #f0f2f5;">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Development Timeline</h2>
+                <p>Key milestones in the history of artificial intelligence</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1950</h3>
+                        <p>Alan Turing proposes the Turing Test to determine if a machine can exhibit intelligent behavior indistinguishable from a human.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1956</h3>
+                        <p>The term "Artificial Intelligence" is coined at the Dartmouth Conference, marking the birth of AI as a field.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1997</h3>
+                        <p>IBM's Deep Blue defeats world chess champion Garry Kasparov, demonstrating AI's strategic capabilities.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2011</h3>
+                        <p>IBM's Watson wins Jeopardy! against former champions, showcasing advanced natural language processing.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2016</h3>
+                        <p>Google's AlphaGo defeats world champion Lee Sedol in the complex game of Go, a major AI milestone.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2020s</h3>
+                        <p>Large language models like GPT-3 and GPT-4 demonstrate remarkable language understanding and generation capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Demo Section -->
+    <section id="demo">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Text Generator</h2>
+                <p>Experience a simple AI text generation demo</p>
+            </div>
+            <div class="demo-container">
+                <p>Enter a prompt below and see how AI might complete it:</p>
+                <input type="text" class="demo-input" id="ai-input" placeholder="Type your prompt here...">
+                <button class="btn" id="generate-btn">Generate Text</button>
+                <div class="demo-output" id="ai-output">
+                    AI-generated text will appear here...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI Insights</h3>
+                    <p>Exploring the possibilities of artificial intelligence and its impact on our world.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#applications">Applications</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#demo">AI Demo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>AI Resources</h3>
+                    <ul>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">AI Ethics</a></li>
+                        <li><a href="#">Learning Resources</a></li>
+                        <li><a href="#">AI News</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AI Insights. All rights reserved. | This is a demonstration website.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple AI Text Generator Demo
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const input = document.getElementById('ai-input').value;
+            const output = document.getElementById('ai-output');
+            
+            if (!input.trim()) {
+                output.innerHTML = "Please enter a prompt to generate text.";
+                return;
+            }
+            
+            // Show loading state
+            output.innerHTML = "AI is thinking...";
+            
+            // Simple simulated AI response based on input keywords
+            setTimeout(() => {
+                let response = "";
+                
+                if (input.toLowerCase().includes("future")) {
+                    response = "The future of AI holds incredible potential to transform every aspect of our lives. From personalized medicine to sustainable energy solutions, AI will help us solve complex problems and unlock new possibilities for human advancement.";
+                } else if (input.toLowerCase().includes("ethics")) {
+                    response = "AI ethics is a critical field that addresses concerns about bias, privacy, accountability, and transparency in artificial intelligence systems. As AI becomes more integrated into society, establishing ethical guidelines and governance frameworks is essential to ensure these technologies benefit all of humanity.";
+                } else if (input.toLowerCase().includes("machine learning")) {
+                    response = "Machine learning is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed. Through algorithms that recognize patterns in data, machine learning powers many of today's AI applications, from recommendation systems to image recognition.";
+                } else {
+                    // Generic response
+                    response = "Artificial intelligence is a rapidly evolving field that combines computer science with robust datasets to enable problem-solving. AI systems can perform tasks commonly associated with human cognitive functions, such as interpreting speech, playing games, and identifying patterns. The technology continues to advance, offering new opportunities across various industries while also raising important questions about its societal impact.";
+                }
+                
+                output.innerHTML = response;
+            }, 1500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add some interactivity to the app cards
+        document.querySelectorAll('.app-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
